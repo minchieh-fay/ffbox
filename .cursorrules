@@ -1,0 +1,58 @@
+# FFBox 项目开发规范
+
+## 项目信息
+- **仓库地址**: https://github.com/minchieh-fay/ffbox
+- **项目性质**: 百宝箱工程，包含多个独立工具/插件
+- **技术栈**: Go + Wails (后端) + Vue 3 + Element Plus (前端)
+- **运行平台**: Windows / macOS
+
+## 架构要求
+- **必须严格按照清洁架构（Clean Architecture）原则开发代码**
+- 确保代码层次清晰，依赖关系合理
+- 遵循依赖倒置原则：内层不依赖外层，外层依赖内层
+
+## 开发原则
+
+### 1. 模块隔离
+- 每个工具/插件必须独立开发，清晰分离
+- 不同工具之间不要混合在一起
+- 保持模块间的低耦合
+- 工具之间通过统一的接口通信
+
+### 2. 开发流程
+- **严格按照用户指令执行，不要自行扩展开发**
+- 一次只开发一个功能/工具
+- 等待明确指令后再进行下一步开发
+- 不要主动添加未要求的功能
+
+### 3. 文档规范
+- 每个插件/工具必须有独立的 README 文档
+- README 文件放在对应工具目录下（推荐）
+- 或项目根目录，使用命名区分（如：`README_播放器.md`）
+
+### 4. 代码规范
+- 保持代码简洁、可维护
+- 遵循单一职责原则
+- 确保每个模块都有清晰的边界和职责
+- Go 代码遵循 Go 官方代码规范
+- Vue 代码遵循 Vue 3 Composition API 最佳实践
+
+### 5. 命名规范
+- **模块命名**: 每个工具/插件使用统一的模块名称（如：`player`、`ssh`、`editor`）
+- **文件命名**: 该模块所有层的文件命名都必须包含模块名称
+  - **Domain 层**: `{module}_entity.go`、`{module}_repository.go`
+    - 示例：`player_entity.go`、`player_repository.go`
+  - **UseCase 层**: `{module}_usecase.go` 或 `{module}_{action}.go`
+    - 示例：`player_usecase.go`、`player_open.go`、`player_close.go`
+  - **Adapter 层**: `{module}_controller.go`、`{module}_repo_impl.go`
+    - 示例：`player_controller.go`、`player_repo_impl.go`
+  - **Infrastructure 层**: `{module}_storage.go`、`{module}_impl.go`
+    - 示例：`player_storage.go`、`player_impl.go`
+- **类型命名**: 模块相关的类型、接口、结构体也建议包含模块名称
+  - 示例：`PlayerEntity`、`PlayerRepository`、`PlayerUseCase`、`PlayerController`
+
+## 注意事项
+- 所有工具共享同一个主窗口和侧边栏（Bar）
+- 工具支持多实例时，使用选项卡（Tab）方式展示
+- 工具列表按使用频率排序
+- 保持 UI 风格统一，使用 Element Plus 组件库
